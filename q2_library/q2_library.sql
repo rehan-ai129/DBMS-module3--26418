@@ -64,25 +64,25 @@ INSERT INTO loans VALUES
 
 SELECT * FROM members;
 
--- Task 4: INNER JOIN
+
 SELECT m.mem_name, b.branch_name
 FROM members m
 INNER JOIN branches b
     ON m.branch_id = b.branch_id;
 
--- Task 5: LEFT JOIN
+
 SELECT m.mem_name, b.branch_name
 FROM members m
 LEFT JOIN branches b
     ON m.branch_id = b.branch_id;
     
-    -- Task 6: RIGHT JOIN
+
 SELECT b.branch_name, m.mem_name
 FROM members m
 RIGHT JOIN branches b
     ON m.branch_id = b.branch_id;
 
--- Task 7: FULL OUTER JOIN equivalent
+
 SELECT m.mem_name, b.branch_name
 FROM members m
 LEFT JOIN branches b
@@ -93,23 +93,23 @@ FROM members m
 RIGHT JOIN branches b
     ON m.branch_id = b.branch_id;
     
-    -- Task 8: SELF JOIN
+
 SELECT m.mem_name AS member, r.mem_name AS referred_by
 FROM members m
 LEFT JOIN members r
     ON m.referred_by = r.mem_id;
 
--- Task 9: CROSS JOIN
+
 SELECT b.branch_name, bk.title
 FROM branches b
 CROSS JOIN books bk;
 
--- Task 10: Subquery in WHERE
+
 SELECT mem_name, annual_fee
 FROM members
 WHERE annual_fee > (SELECT AVG(annual_fee) FROM members);
 
--- Task 11: Subquery in FROM
+
 SELECT b.branch_name, t.avg_fee
 FROM (
     SELECT branch_id, AVG(annual_fee) AS avg_fee
@@ -121,14 +121,14 @@ JOIN branches b
     ON b.branch_id = t.branch_id
 WHERE t.avg_fee > 800;
 
--- Task 12: Subquery in SELECT
+
 SELECT b.branch_name,
        (SELECT COUNT(*)
         FROM members m
         WHERE m.branch_id = b.branch_id) AS member_count
 FROM branches b;
 
--- Task 13: Correlated subquery
+
 SELECT m.mem_name, m.annual_fee
 FROM members m
 WHERE m.branch_id IS NOT NULL
@@ -136,50 +136,49 @@ WHERE m.branch_id IS NOT NULL
                       FROM members m2
                       WHERE m2.branch_id = m.branch_id);
                       
--- Task 14a: EXISTS
+
 SELECT b.branch_name
 FROM branches b
 WHERE EXISTS (SELECT 1
               FROM members m
               WHERE m.branch_id = b.branch_id);
 
--- Task 14b: NOT EXISTS
 SELECT b.branch_name
 FROM branches b
 WHERE NOT EXISTS (SELECT 1
                   FROM members m
                   WHERE m.branch_id = b.branch_id);
 
--- Task 15: ANY
+
 SELECT mem_name, annual_fee
 FROM members
 WHERE annual_fee > ANY (SELECT annual_fee
                         FROM members
                         WHERE branch_id = 'B03');                      
                         
--- Task 16: ALL
+
 SELECT mem_name, annual_fee
 FROM members
 WHERE annual_fee > ALL (SELECT annual_fee
                         FROM members
                         WHERE branch_id = 'B03');
 
--- Task 17a: UNION
+
 SELECT branch_id FROM members
 UNION
 SELECT branch_id FROM books;
 
--- Task 17b: UNION ALL
+
 SELECT branch_id FROM members
 UNION ALL
 SELECT branch_id FROM books;
 
--- Task 17c: INTERSECT
+
 SELECT branch_id FROM members
 INTERSECT
 SELECT branch_id FROM books;
 
--- Task 17d: EXCEPT
+
 SELECT branch_id FROM members
 EXCEPT
 SELECT branch_id FROM books;                        
